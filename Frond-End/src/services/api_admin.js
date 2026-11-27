@@ -125,15 +125,24 @@ export const apiService = {
   // Dentro de tu apiService en src/services/api_admin.js agrega:
 // En src/services/api_admin.js
 getLogs: async () => {
-    const token = localStorage.getItem('token');
-    // 💡 Cambia "axios.get" por la instancia configurada en tu archivo (ej: api.get)
-    const respuesta = await api.get('http://localhost:5000/api/admin/log', {
-        headers: {
-            'Authorization': `Bearer ${token}`
-        }
-    });
-    return respuesta.data;
-},
+    try {
+      const respuesta = await fetch(`${API_URL}/admin/log`, {
+        method: "GET",
+        headers: getAuthHeaders(),
+      });
+
+      const resultado = await respuesta.json();
+
+      if (!respuesta.ok) {
+        throw new Error(resultado.error || "Error al obtener los logs del sistema.");
+      }
+
+      return resultado;
+    } catch (error) {
+      console.error("Error en getLogs:", error);
+      throw error;
+    }
+  },
 
   /**
    * 4. Obtener todos los vehículos vinculados (GET)

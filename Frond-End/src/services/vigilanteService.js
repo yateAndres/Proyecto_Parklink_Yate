@@ -118,47 +118,32 @@ obtenerNovedades: async () => {
 
 registrarVisitante: async (visitante) => {
     const response = await fetch(`${API_BASE_URL}/visitantes`, {
-        method: "POST",
-        headers: getAuthHeaders(),
-        body: JSON.stringify(visitante),
+      method: "POST",
+      headers: getAuthHeaders(),
+      body: JSON.stringify(visitante),
     });
 
     const data = await response.json();
 
-    if (!response.ok)
-        throw new Error(data.error || "Error al registrar visitante");
+    if (!response.ok) {
+      throw new Error(data.error || "Error al registrar visitante");
+    }
 
     return data;
-},
+  },
 
-obtenerVisitantes: async () => {
+  obtenerVisitantes: async () => {
     const response = await fetch(`${API_BASE_URL}/visitantes`, {
-        method: "GET",
-        headers: getAuthHeaders(),
+      method: "GET",
+      headers: getAuthHeaders(),
     });
 
-    if (!response.ok)
-        throw new Error("Error al obtener visitantes");
+    if (!response.ok) {
+      throw new Error("Error al obtener visitantes");
+    }
 
     return await response.json();
-},
-
-// 8. Registrar Visitante
-registrarVisitante: async (visitante) => {
-  const response = await fetch(`${API_BASE_URL}/visitantes`, {
-    method: "POST",
-    headers: getAuthHeaders(),
-    body: JSON.stringify(visitante),
-  });
-
-  const data = await response.json();
-
-  if (!response.ok) {
-    throw new Error(data.error || "Error al registrar visitante");
-  }
-
-  return data;
-},
+  },
 
   // 🔍 7. Consultar reserva por placa (Ahora dentro del objeto)
   buscarReservaPorPlaca: async (placa) => {

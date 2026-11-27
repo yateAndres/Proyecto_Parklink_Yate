@@ -48,7 +48,7 @@ function Login() {
 
       <section className="auth-main">
         <div className="auth-box">
-          <h2>Bienvenido 👋</h2>
+          <h2>Bienvenido 😎</h2>
           <p className="auth-subtitle">Accede a ParkLink para gestionar el parqueadero de manera rápida y segura.</p>
 
           {error && (
